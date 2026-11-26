@@ -1,27 +1,160 @@
-/* === Custom "More News" Button === */
+/* === Typography & spacing (homepage + standalone pages) === */
+/* Overrides the Resume theme's Saira/Muli fonts, ALL-CAPS headings and   */
+/* full-viewport sections.                                                  */
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.subheading,
+.navbar {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  text-transform: none;
+  letter-spacing: -0.02em;
+  color: #1a1a2e;
+}
+
+#about h1 {
+  font-size: 3.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 0.6rem !important;
+}
+
+/* Page titles on standalone pages (All News, Publications) */
+main h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+#all-news td:first-child,
+#all-publications td:first-child {
+  white-space: nowrap;
+}
+
+.resume-section h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.subheading {
+  text-transform: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #555;
+  letter-spacing: 0;
+}
+
+.contact-line {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.resume-section .lead {
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.7;
+  max-width: 70ch;
+}
+
+.section-note {
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+section.resume-section {
+  min-height: auto;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.resume-section .resume-section-content {
+  width: 100%;
+  max-width: 860px;
+}
+
+/* Sidebar navigation */
+#sideNav .navbar-nav .nav-item .nav-link {
+  text-transform: none;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  font-size: 1rem;
+}
+
+@media (max-width: 991.98px) {
+  section.resume-section {
+    padding: 2.5rem 1rem;
+  }
+  #about h1 {
+    font-size: 2.25rem;
+  }
+}
+
+/* === Awards list === */
+.award-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.award-list li {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.award-list li:last-child {
+  border-bottom: none;
+}
+
+.award-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  color: #1a1a2e;
+  font-size: 1.02rem;
+}
+
+.award-date {
+  color: #0d6efd;
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.award-desc {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin-top: 0.2rem;
+}
+
+/* === Buttons ("More news", "All publications") === */
 .btn-primary {
-  background-color: #0056b3;      /* main color */
+  background-color: #0d6efd;
   border: none;
   color: #fff;
-  border-radius: 30px;            /* makes it pill-shaped */
-  padding: 10px 22px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  transition: all 0.25s ease-in-out;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s ease;
+  box-shadow: none;
 }
 
-/* Hover effect */
 .btn-primary:hover {
-  background-color: #007bff;      /* lighter blue on hover */
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  background-color: #0b5ed7;
 }
 
-/* Optional: focus style (for accessibility) */
 .btn-primary:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(0,123,255,0.4);
+  box-shadow: 0 0 0 3px rgba(13,110,253,0.35);
 }
 
 
@@ -189,6 +322,7 @@
 @media (max-width: 768px) {
   .home-news-row {
     flex-direction: column;
+    gap: 2px;
     padding: 10px 12px;
   }
 
@@ -285,7 +419,7 @@
   border-bottom-color: rgba(13,110,253,0.8);
 }
 
-* === Shared News/Publication Table Styling === */
+/* === Shared News/Publication Table Styling === */
 .news-table {
   width: 100%;
   border-collapse: separate;
@@ -494,7 +628,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #aaa;
+  color: #888;
   margin: 0 0 0.6rem 0;
   padding-left: 8px;
 }
@@ -517,8 +651,8 @@
 
 .toc-inner li a:hover,
 .toc-inner li a.active {
-  color: #0072B2;
-  border-left-color: #0072B2;
+  color: #0d6efd;
+  border-left-color: #0d6efd;
 }
 
 .toc-inner li.toc-h3 a {
@@ -529,7 +663,7 @@
 
 .toc-inner li.toc-h3 a:hover,
 .toc-inner li.toc-h3 a.active {
-  color: #0072B2;
+  color: #0d6efd;
 }
 
 /* ── Post body card ── */
@@ -554,7 +688,7 @@
 }
 
 .post-meta {
-  color: #aaa;
+  color: #777;
   font-size: 0.83rem;
   margin-bottom: 1.5rem;
   letter-spacing: 0.01em;
@@ -567,7 +701,7 @@
 
 .post-tldr {
   background: #f0f7ff;
-  border-left: 3px solid #0072B2;
+  border-left: 3px solid #0d6efd;
   border-radius: 0 8px 8px 0;
   padding: 0.8rem 1.1rem;
   margin-bottom: 2.25rem;
@@ -578,7 +712,7 @@
 
 .post-tldr-label {
   font-weight: 700;
-  color: #0072B2;
+  color: #0d6efd;
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -667,7 +801,7 @@
 }
 
 .post-content blockquote {
-  border-left: 3px solid #0072B2;
+  border-left: 3px solid #0d6efd;
   padding: 0.6rem 1.1rem;
   margin: 1.75rem 0;
   background: #f8fbff;
@@ -700,13 +834,13 @@
 }
 
 .post-content a {
-  color: #0055cc;
+  color: #0d6efd;
   text-decoration: none;
-  border-bottom: 1px solid rgba(0,85,204,0.25);
+  border-bottom: 1px dashed rgba(13,110,253,0.4);
   transition: border-color 0.15s ease;
 }
 .post-content a:hover {
-  border-bottom-color: rgba(0,85,204,0.7);
+  border-bottom-color: rgba(13,110,253,0.8);
 }
 
 /* ── Code blocks: bar with language label + copy button ── */
@@ -763,7 +897,7 @@
   transition: color 0.15s, background 0.15s;
   font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
-.code-copy:hover { color: #0072B2; background: #e0eef8; }
+.code-copy:hover { color: #0d6efd; background: #e7f0ff; }
 
 /* ── Post footer ── */
 .post-footer {
@@ -805,13 +939,13 @@
 }
 
 .tag-chip:hover {
-  border-color: #0072B2;
-  color: #0072B2;
+  border-color: #0d6efd;
+  color: #0d6efd;
 }
 
 .tag-chip.active {
-  background: #0072B2;
-  border-color: #0072B2;
+  background: #0d6efd;
+  border-color: #0d6efd;
   color: #fff;
 }
 
@@ -874,7 +1008,7 @@
 
 .blog-list-readtime {
   font-size: 0.75rem;
-  color: #bbb;
+  color: #888;
   letter-spacing: 0.02em;
 }
 
